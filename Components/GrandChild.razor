@@ -1,0 +1,12 @@
+﻿<div class="border p-2 m-2">
+    <div>Message: @Message</div>
+    <div>Lucky Number: @LuckyNumber</div>
+</div>
+
+@code {
+    [CascadingParameter(Name = "Message")]
+    public string? Message { get; set; }
+
+    [CascadingParameter(Name = "LuckyNumber")]
+    public int LuckyNumber { get; set; }
+}

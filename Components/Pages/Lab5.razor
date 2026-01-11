@@ -1,0 +1,12 @@
+﻿@page "/lab5"
+
+<CascadingValue Value="Msg" Name="Message">
+    <CascadingValue Value="Lucky" Name="LuckyNumber">
+        <ChildHost />
+    </CascadingValue>
+</CascadingValue>
+
+@code {
+    string Msg = "Hello lab 5";
+    int Lucky = 9;
+}
