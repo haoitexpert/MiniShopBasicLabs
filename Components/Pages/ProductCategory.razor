@@ -1,0 +1,15 @@
+﻿@page "/products/c/{*CategoryPath}"
+
+<h3>Product Category</h3>
+
+<p>CategoryPath: @CategoryPath</p>
+
+<div class="d-flex gap-2 flex-wrap">
+    <a class="btn btn-warning" href="/products/c/men">men</a>
+    <a class="btn btn-warning" href="/products/c/men/shoes">men/shoes</a>
+    <a class="btn btn-warning" href="/products/c/men/shoes/sneaker">men/shoes/sneaker</a>
+</div>
+
+@code {
+    [Parameter] public string? CategoryPath { get; set; }
+}

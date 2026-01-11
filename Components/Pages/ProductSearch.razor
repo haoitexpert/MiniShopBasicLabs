@@ -1,0 +1,15 @@
+﻿@page "/products/search"
+
+<h3>Product Search</h3>
+<p>Example: /products/search?keyword=Ocean&minPrice=8</p>
+
+<p>keyword: @Keyword</p>
+<p>minPrice: @MinPrice</p>
+
+@code {
+    [Parameter, SupplyParameterFromQuery(Name = "keyword")]
+    public string? Keyword { get; set; }
+
+    [Parameter, SupplyParameterFromQuery(Name = "minPrice")]
+    public double? MinPrice { get; set; }
+}

@@ -8,51 +8,49 @@
 
 <div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
     <nav class="nav flex-column">
+
         <div class="nav-item px-3">
-            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Home
+            <NavLink class="nav-link" href="/" Match="NavLinkMatch.All">
+                Home
+            </NavLink>
+        </div>
+
+        <!-- Labs -->
+        <div class="nav-item px-3"><NavLink class="nav-link" href="lab/lab1">Lab 1</NavLink></div>
+        <div class="nav-item px-3"><NavLink class="nav-link" href="lab/lab2">Lab 2</NavLink></div>
+        <div class="nav-item px-3"><NavLink class="nav-link" href="lab/lab3">Lab 3</NavLink></div>
+        <div class="nav-item px-3"><NavLink class="nav-link" href="lab/lab4">Lab 4</NavLink></div>
+        <div class="nav-item px-3"><NavLink class="nav-link" href="lab/lab5">Lab 5</NavLink></div>
+
+        <!-- Products -->
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="products" Match="NavLinkMatch.Prefix">
+                Product List
             </NavLink>
         </div>
 
         <div class="nav-item px-3">
-            <NavLink class="nav-link" href="counter">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Counter
+            <NavLink class="nav-link" href="products/1">
+                Product Detail (Id=1)
             </NavLink>
         </div>
 
         <div class="nav-item px-3">
-            <NavLink class="nav-link" href="weather">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Weather
+            <NavLink class="nav-link" href="products/c/men/shoes/sneaker">
+                Category (catch-all)
             </NavLink>
         </div>
 
         <div class="nav-item px-3">
-            <NavLink class="nav-link" href="/lab1">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Lab 1
-            </NavLink>
+            <!-- Query string: dùng thẻ a cũng ok; NavLink vẫn điều hướng được -->
+            <a class="nav-link" href="products/search?keyword=Ocean&minPrice=8">
+                Search (query)
+            </a>
         </div>
 
         <div class="nav-item px-3">
-            <NavLink class="nav-link" href="/lab2">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Lab 2
-            </NavLink>
-        </div>
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="/lab3">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Lab 3
-            </NavLink>
-        </div>
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="/lab4">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Lab 4
-            </NavLink>
-        </div>
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="/lab5">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Lab 5
+            <NavLink class="nav-link" href="products/search">
+                Search (clear)
             </NavLink>
         </div>
     </nav>

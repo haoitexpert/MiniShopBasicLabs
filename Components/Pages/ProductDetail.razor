@@ -1,0 +1,36 @@
+﻿@page "/products/{Id:int}"
+
+<h3>Product Detail</h3>
+
+@if (Product is null)
+{
+    <p>Product not found.</p>
+    <a class="btn btn-secondary" href="/products">Back</a>
+}
+else
+{
+    <p>Id: @Product.Id</p>
+    <p>Name: @Product.Name</p>
+    <p>Price: @Product.Price</p>
+    <a class="btn btn-secondary" href="/products">Back</a>
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    List<Product> Products = new()
+    {
+        new(){Id=1, Name="Midnight Blaze", Price=5.99},
+        new(){Id=2, Name="Blossom Lily", Price=10.59},
+        new(){Id=3, Name="Ocean Mint", Price=7.25},
+        new(){Id=4, Name="Amber Spice", Price=12.40},
+        new(){Id=5, Name="Cloud Vanilla", Price=8.80},
+    };
+
+    Product? Product;
+
+    protected override void OnParametersSet()
+    {
+        Product = Products.FirstOrDefault(x => x.Id == Id);
+    }
+}

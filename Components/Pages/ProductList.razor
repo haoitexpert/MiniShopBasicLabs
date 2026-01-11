@@ -1,0 +1,36 @@
+﻿@page "/products"
+
+<h3>Product List</h3>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Link</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Products)
+        {
+            <tr>
+                <td>@p.Id</td>
+                <td>@p.Name</td>
+                <td>@p.Price</td>
+                <td><a href="/products/@p.Id">View</a></td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    List<Product> Products = new()
+    {
+        new(){Id=1, Name="Midnight Blaze", Price=5.99},
+        new(){Id=2, Name="Blossom Lily", Price=10.59},
+        new(){Id=3, Name="Ocean Mint", Price=7.25},
+        new(){Id=4, Name="Amber Spice", Price=12.40},
+        new(){Id=5, Name="Cloud Vanilla", Price=8.80},
+    };
+}
