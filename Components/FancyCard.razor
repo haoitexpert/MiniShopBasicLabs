@@ -1,0 +1,25 @@
+﻿<div class="m-2 p-2 border">
+    <div class="alert alert-info">@Title</div>
+
+    @if (Header != null)
+    {
+        <div class="alert alert-secondary">@Header</div>
+    }
+
+    @if (ChildContent != null)
+    {
+        <div class="alert alert-warning">@ChildContent</div>
+    }
+
+    @if (Footer != null)
+    {
+        <div class="alert alert-secondary">@Footer</div>
+    }
+</div>
+
+@code {
+    [Parameter] public string Title { get; set; } = "";
+    [Parameter] public RenderFragment? Header { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public RenderFragment? Footer { get; set; }
+}
