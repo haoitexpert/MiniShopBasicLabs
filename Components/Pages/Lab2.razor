@@ -1,0 +1,22 @@
+﻿@page "/lab2"
+
+<h3>Lab2 - Total Added: @Total</h3>
+
+@foreach (var p in Products)
+{
+    <ProductButton Product="p" OnAdd="AddOne" />
+}
+
+@code {
+    List<Product> Products = new()
+    {
+        new(){Id=1, Name="Midnight Blaze", Price=5.99},
+        new(){Id=2, Name="Blossom Lily", Price=10.59},
+        new(){Id=3, Name="Ocean Mint", Price=7.25},
+        new(){Id=4, Name="Amber Spice", Price=12.40},
+        new(){Id=5, Name="Cloud Vanilla", Price=8.80},
+    };
+
+    int Total = 0;
+    void AddOne() => Total++;
+}

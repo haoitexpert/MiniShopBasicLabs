@@ -1,0 +1,12 @@
+﻿<div class="border p-2 m-2">
+    <div>Name: @Product.Name</div>
+    <div>Price: @Product.Price</div>
+    <button class="btn btn-sm btn-success" @onclick="NotifyAdd">Add</button>
+</div>
+
+@code {
+    [Parameter] public Product Product { get; set; } = new();
+    [Parameter] public EventCallback OnAdd { get; set; }
+
+    private Task NotifyAdd() => OnAdd.InvokeAsync();
+}
