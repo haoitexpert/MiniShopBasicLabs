@@ -1,0 +1,8 @@
+﻿<div class="border p-2 m-2 bg-light">
+    <div>Name: @Product.Name</div>
+    <div>Price: @Product.Price</div>
+</div>
+
+@code {
+    [Parameter] public Product Product { get; set; } = new();
+}
