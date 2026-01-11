@@ -1,0 +1,40 @@
+﻿@page "/lab3"
+
+<h3>Lab3</h3>
+<p>FavoriteCount: @FavoriteCount</p>
+<p>Selected: @string.Join(", ", Selected)</p>
+
+<div class="d-flex flex-wrap">
+    @foreach (var p in Products)
+    {
+        <ProductInteractive Product="p"
+                            OnFavoriteChanged="FavCountChange"
+                            OnSelected="ToggleSelected" />
+    }
+</div>
+
+@code {
+    int FavoriteCount = 0;
+    HashSet<string> Selected = new();
+
+    void FavCountChange(bool isFav)
+    {
+        if (isFav) FavoriteCount++;
+        else FavoriteCount--;
+    }
+
+    void ToggleSelected(string name)
+    {
+        if (!Selected.Add(name))
+            Selected.Remove(name);
+    }
+
+    List<Product> Products = new()
+    {
+        new(){Id=1, Name="Midnight Blaze", Price=5.99},
+        new(){Id=2, Name="Blossom Lily", Price=10.59},
+        new(){Id=3, Name="Ocean Mint", Price=7.25},
+        new(){Id=4, Name="Amber Spice", Price=12.40},
+        new(){Id=5, Name="Cloud Vanilla", Price=8.80},
+    };
+}

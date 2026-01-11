@@ -1,0 +1,25 @@
+﻿<div class="border p-2 m-2" style="cursor:pointer; width:260px;"
+     @onclick="() => NotifySelected(Product.Name)">
+
+    <b>@Product.Name</b> - @Product.Price
+
+    <div @onclick:stopPropagation="true">
+        <label>
+            <input type="checkbox" @onchange="NotifyFavorite" />
+            Favorite
+        </label>
+    </div>
+</div>
+
+@code {
+    [Parameter] public Product Product { get; set; } = new();
+
+    [Parameter] public EventCallback<bool> OnFavoriteChanged { get; set; }
+    [Parameter] public EventCallback<string> OnSelected { get; set; }
+
+    private Task NotifyFavorite(ChangeEventArgs e)
+        => OnFavoriteChanged.InvokeAsync((bool)e.Value!);
+
+    private Task NotifySelected(string name)
+        => OnSelected.InvokeAsync(name);
+}
